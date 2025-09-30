@@ -1,0 +1,68 @@
+<div class="pokedex-container">
+  <h1>Pokédex</h1>
+  
+  <!-- Filtro de Pesquisa -->
+  <div class="filtro-container">
+    <input 
+      type="text" 
+      placeholder="Pesquisar por nome..."
+      [(ngModel)]="filtroNome"
+      (keyup.enter)="aplicarFiltro()"
+    >
+    <button (click)="aplicarFiltro()">Pesquisar</button>
+  </div>
+
+  <!-- Container dos Cards -->
+  <div class="card-container" *ngIf="pokemons.length > 0; else noResults">
+    <div class="pokemon-card" *ngFor="let pokemon of pokemons">
+      <img [src]="pokemon.imagem" [alt]="pokemon.nome">
+      <h3>#{{ pokemon.id }} - {{ pokemon.nome | titlecase }}</h3>
+      <p class="tipo">Tipo: {{ pokemon.tipo }}</p>
+
+      <!-- Secção de Atributos -->
+      <div class="stats-container">
+        <div class="stat">
+          <span>HP</span>
+          <div class="stat-bar">
+            <div class="bar hp" [style.width.%]="pokemon.hp / 2.55">{{ pokemon.hp }}</div>
+          </div>
+        </div>
+        <div class="stat">
+          <span>Ataque</span>
+          <div class="stat-bar">
+            <div class="bar attack" [style.width.%]="pokemon.attack / 2.55">{{ pokemon.attack }}</div>
+          </div>
+        </div>
+        <div class="stat">
+          <span>Defesa</span>
+          <div class="stat-bar">
+            <div class="bar defense" [style.width.%]="pokemon.defense / 2.55">{{ pokemon.defense }}</div>
+          </div>
+        </div>
+      </div>
+      <!-- Fim da Secção de Atributos -->
+
+      <!-- Botão de Favoritar -->
+      <button 
+        class="favorite-button" 
+        (click)="toggleFavorito(pokemon)"
+        [class.favorited]="pokemon.isFavorito"
+      >
+        &#9733; <!-- Código para uma estrela -->
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mensagem para quando não houver resultados -->
+  <ng-template #noResults>
+    <p class="no-results">Nenhum Pokémon encontrado.</p>
+  </ng-template>
+
+  <!-- Controles de Paginação -->
+  <div class="paginacao-container" *ngIf="totalPaginas > 1">
+    <button (click)="paginaAnterior()" [disabled]="paginaAtual <= 1">Anterior</button>
+    <span>Página {{ paginaAtual }} de {{ totalPaginas }}</span>
+    <button (click)="proximaPagina()" [disabled]="paginaAtual >= totalPaginas">Próxima</button>
+  </div>
+</div>

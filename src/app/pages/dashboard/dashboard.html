@@ -1,0 +1,49 @@
+<div class="dashboard-container">
+  
+  <!-- Secção da Equipa de Batalha Atual -->
+  <div class="equipa-section">
+    <h2>Minha Equipa de Batalha ({{ selecionados.size }}/6)</h2>
+    <div class="card-container equipa-container" *ngIf="equipaBatalha.length > 0; else equipaVazia">
+      <div class="pokemon-card" *ngFor="let pokemon of equipaBatalha">
+        <img [src]="pokemon.imagem" [alt]="pokemon.nome">
+        <h3>{{ pokemon.nome | titlecase }}</h3>
+        <p>Tipo: {{ pokemon.tipo }}</p>
+      </div>
+    </div>
+    <ng-template #equipaVazia>
+      <p class="placeholder">Selecione os seus Pokémon favoritos abaixo para montar a sua equipa.</p>
+    </ng-template>
+  </div>
+
+  <hr>
+
+  <!-- Secção de Seleção de Favoritos -->
+  <div class="favoritos-section">
+    <h2>Meus Favoritos</h2>
+    <p>Selecione até 6 Pokémon para a sua equipa.</p>
+    
+    <div class="card-container" *ngIf="favoritos.length > 0; else favoritosVazio">
+      <div class="pokemon-card selectable" *ngFor="let pokemon of favoritos">
+        <input 
+          type="checkbox" 
+          class="pokemon-checkbox"
+          [checked]="selecionados.has(pokemon.id)"
+          (change)="toggleSelecao(pokemon.id)"
+        >
+        <img [src]="pokemon.imagem" [alt]="pokemon.nome">
+        <h3>{{ pokemon.nome | titlecase }}</h3>
+        <p>Tipo: {{ pokemon.tipo }}</p>
+      </div>
+    </div>
+    <ng-template #favoritosVazio>
+      <p class="placeholder">Você ainda não tem Pokémon favoritos. Vá à Pokédex para adicionar alguns!</p>
+    </ng-template>
+  </div>
+
+  <!-- Botão de Salvar -->
+  <div class="actions-container">
+    <button (click)="salvarEquipa()">Salvar Equipa de Batalha</button>
+  </div>
+
+</div>
+

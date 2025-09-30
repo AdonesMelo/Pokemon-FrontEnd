@@ -1,0 +1,93 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.pokemon-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  position: relative; /* Para o checkbox */
+}
+
+.pokemon-card img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 10px;
+}
+
+.pokemon-card h3 {
+  margin: 10px 0;
+  font-size: 1.1em;
+  color: #333;
+  text-transform: capitalize;
+}
+
+.pokemon-card p {
+  margin: 0;
+  color: #666;
+}
+
+.placeholder {
+  text-align: center;
+  color: #888;
+  padding: 40px 0;
+}
+
+.favoritos-section p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.pokemon-checkbox {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.actions-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.actions-container button {
+  padding: 15px 30px;
+  font-size: 1.2em;
+  background-color: #e3350d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.actions-container button:hover {
+  background-color: #c02d0a;
+}
