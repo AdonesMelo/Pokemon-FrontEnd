@@ -42,11 +42,12 @@ h1 {
 
 .card-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
 }
 
 .pokemon-card {
+  position: relative; /* Necessário para posicionar o botão de favorito */
   border: 1px solid #ddd;
   border-radius: 10px;
   padding: 15px;
@@ -73,8 +74,8 @@ h1 {
   text-transform: capitalize;
 }
 
-.pokemon-card p {
-  margin: 0;
+.pokemon-card p.tipo {
+  margin: 0 0 15px 0; /* Espaço antes dos atributos */
   color: #666;
   background-color: #eee;
   display: inline-block;
@@ -118,11 +119,7 @@ h1 {
   color: #333;
 }
 
-/* Estilos para o novo botão de favoritar */
-.pokemon-card {
-  position: relative; /* Necessário para posicionar o botão */
-}
-
+/* --- ESTILOS PARA O BOTÃO DE FAVORITAR --- */
 .favorite-button {
   position: absolute;
   top: 10px;
@@ -131,80 +128,56 @@ h1 {
   border: none;
   cursor: pointer;
   padding: 5px;
-  width: 30px;
-  height: 30px;
+  font-size: 24px;
+  color: #ccc; /* Cor da estrela por defeito (cinzento) */
+  transition: color 0.2s, transform 0.2s;
 }
 
-.favorite-button svg {
-  width: 100%;
-  height: 100%;
-  fill: #ccc; /* Cor da estrela vazia */
-  stroke: #999; /* Borda da estrela */
-  stroke-width: 1.5;
-  transition: fill 0.3s, transform 0.3s;
-}
-
-.favorite-button:hover svg {
+.favorite-button:hover {
   transform: scale(1.2);
 }
 
-.favorite-button.favorito svg {
-  fill: #ffcc00; /* Cor da estrela cheia (favoritado) */
-  stroke: #e6b800;
+.favorite-button span.is-favorite {
+  color: #ffcc00; /* Cor da estrela quando favoritada (amarelo) */
+  text-shadow: 0 0 5px #d4af37;
 }
 
-/* ESTILOS PARA A NOVA SECÇÃO DE ATRIBUTOS */
-
-.pokemon-card p.tipo {
-  margin-bottom: 15px; /* Adiciona um espaço antes dos atributos */
-}
-
-.stats-container {
+/* --- ESTILOS PARA OS ATRIBUTOS --- */
+.attributes {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
   text-align: left;
-  font-size: 0.9em;
-  padding: 0 5px;
 }
 
-.stat {
+.attribute-item {
   display: flex;
   align-items: center;
-  margin-bottom: 6px;
-  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 0.9em;
 }
 
-.stat span {
-  width: 75px; /* Largura do rótulo (HP, Ataque, etc.) */
+.attribute-name {
+  font-weight: bold;
   color: #555;
-  font-weight: bold;
-  flex-shrink: 0;
+  width: 50px;
 }
 
-.stat-bar {
+.attribute-bar-background {
   flex-grow: 1;
+  height: 12px;
   background-color: #e0e0e0;
-  border-radius: 10px;
-  height: 16px;
+  border-radius: 6px;
   overflow: hidden;
-  position: relative;
 }
 
-.stat-bar .bar {
+.attribute-bar {
   height: 100%;
-  border-radius: 10px;
-  color: white;
-  font-size: 0.8em;
-  font-weight: bold;
-  line-height: 16px;
-  text-align: right;
-  padding-right: 5px;
-  box-sizing: border-box;
+  border-radius: 6px;
   transition: width 0.5s ease-in-out;
-  white-space: nowrap;
 }
 
-/* Cores para cada barra de atributo */
-.bar.hp { background-color: #4caf50; /* Verde */ }
-.bar.attack { background-color: #f44336; /* Vermelho */ }
-.bar.defense { background-color: #2196f3; /* Azul */ }
-
-
+.attribute-bar.hp { background-color: #4caf50; } /* Verde */
+.attribute-bar.attack { background-color: #f44336; } /* Vermelho */
+.attribute-bar.defense { background-color: #2196f3; } /* Azul */
